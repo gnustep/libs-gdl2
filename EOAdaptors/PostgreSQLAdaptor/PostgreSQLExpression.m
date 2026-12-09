@@ -682,7 +682,7 @@
 
                   if (i>0)
                     [joinOn appendString:@", "];
-                  joinOn = [NSString stringWithFormat: @"%@ = %@",
+                  joinOn = [NSMutableString stringWithFormat: @"%@ = %@",
                                      sourceAttributeAlias,
                                      destinationAttributeAlias];
 
