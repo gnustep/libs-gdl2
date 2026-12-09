@@ -4189,7 +4189,7 @@ int i=0;
   }
 
   if (!lockingAttrs) {
-    lockingAttrs = [NSArray array];
+    lockingAttrs = [NSMutableArray array];
   }
 
   return lockingAttrs;
