@@ -179,7 +179,11 @@ EOModelerApp *EOMApp;
   }
   if (sender == qualifierText) {
     // checkme!
-    [_currentEntity setRestrictingQualifier:[externalQueryText stringValue]];
+    NSString *qualifierString = [externalQueryText stringValue];
+    EOQualifier *qualifier = ([qualifierString length] > 0)
+      ? [EOQualifier qualifierWithQualifierFormat: qualifierString]
+      : nil;
+    [_currentEntity setRestrictingQualifier: qualifier];
     return;
   }
 }
@@ -201,8 +205,8 @@ EOModelerApp *EOMApp;
   [externalQueryText setStringValue:(tmpStr != nil) ? tmpStr : @""];
   
   
-  // I am not sure if this is correct. How to convert a Qualifier to / from a string?
-  tmpStr = [_currentEntity restrictingQualifier];
+  EOQualifier *qualifier = [_currentEntity restrictingQualifier];
+  tmpStr = qualifier ? [qualifier description] : nil;
   
   [qualifierText setStringValue:(tmpStr != nil) ? tmpStr : @""];
     

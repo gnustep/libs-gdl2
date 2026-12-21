@@ -255,7 +255,7 @@ getKey(const unichar **cFormat,
       while (**s && **s != quoteChar)
 	(*s)++;
 
-      key = [NSString stringWithCharacters: *cFormat length: *s - *cFormat];
+      key = [[[NSString stringWithCharacters: *cFormat length: *s - *cFormat] mutableCopy] autorelease];
       (*s)++; // skip closing quote
     }
   else
